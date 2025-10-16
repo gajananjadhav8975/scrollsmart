@@ -1,0 +1,59 @@
+import { Button } from "@/components/ui/button";
+import { Smartphone, BarChart3, ClipboardList, Lightbulb } from "lucide-react";
+
+type Section = "home" | "dashboard" | "survey" | "awareness";
+
+interface NavigationProps {
+  activeSection: Section;
+  onNavigate: (section: Section) => void;
+}
+
+export const Navigation = ({ activeSection, onNavigate }: NavigationProps) => {
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-card/80 backdrop-blur-lg border-b border-border shadow-soft">
+      <div className="container mx-auto px-4 py-3 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <Smartphone className="w-6 h-6 text-primary" />
+          <span className="text-lg font-bold text-foreground">MindfulMobile</span>
+        </div>
+        
+        <div className="flex items-center gap-2">
+          <Button
+            variant={activeSection === "home" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => onNavigate("home")}
+          >
+            Home
+          </Button>
+          <Button
+            variant={activeSection === "dashboard" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => onNavigate("dashboard")}
+            className="flex items-center gap-2"
+          >
+            <BarChart3 className="w-4 h-4" />
+            Dashboard
+          </Button>
+          <Button
+            variant={activeSection === "survey" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => onNavigate("survey")}
+            className="flex items-center gap-2"
+          >
+            <ClipboardList className="w-4 h-4" />
+            Survey
+          </Button>
+          <Button
+            variant={activeSection === "awareness" ? "default" : "ghost"}
+            size="sm"
+            onClick={() => onNavigate("awareness")}
+            className="flex items-center gap-2"
+          >
+            <Lightbulb className="w-4 h-4" />
+            Awareness
+          </Button>
+        </div>
+      </div>
+    </nav>
+  );
+};
