@@ -2,46 +2,183 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Smartphone, Clock, AlertTriangle, CheckCircle2, TrendingUp } from "lucide-react";
 import { UsageChart } from "./UsageChart";
 import { toast } from "sonner";
+import { UserData } from "@/pages/Index";
 
-interface UsageData {
-  productive: number;
-  nonProductive: number;
-  harmful: number;
+interface DashboardProps {
+  userData: UserData | null;
+  onUserDataUpdate: (data: UserData) => void;
 }
 
-export const Dashboard = () => {
-  const [usageData, setUsageData] = useState<UsageData>({
-    productive: 2.5,
-    nonProductive: 3.2,
-    harmful: 0.8,
-  });
+export const Dashboard = ({ userData, onUserDataUpdate }: DashboardProps) => {
+  const [isInputMode, setIsInputMode] = useState(!userData);
+  const [screenTime, setScreenTime] = useState("");
+  const [productiveTime, setProductiveTime] = useState("");
+  const [nonProductiveTime, setNonProductiveTime] = useState("");
+  const [harmfulTime, setHarmfulTime] = useState("");
   
-  const totalHours = usageData.productive + usageData.nonProductive + usageData.harmful;
-  const healthScore = Math.round((usageData.productive / totalHours) * 100);
+  // Use user data if available, otherwise show simulated data
+  const totalHours = userData?.screenTime ?? 6.5;
+  const productive = userData?.productiveTime ?? 2.5;
+  const nonProductive = userData?.nonProductiveTime ?? 3.2;
+  const harmful = userData?.harmfulTime ?? 0.8;
+  
+  const healthScore = Math.round((productive / totalHours) * 100);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const screen = parseFloat(screenTime);
+    const prod = parseFloat(productiveTime);
+    const nonProd = parseFloat(nonProductiveTime);
+    const harm = parseFloat(harmfulTime);
+
+    if (screen <= 0 || prod < 0 || nonProd < 0 || harm < 0) {
+      toast.error("Invalid Input", {
+        description: "Please enter valid positive numbers",
+      });
+      return;
+    }
+
+    if (Math.abs((prod + nonProd + harm) - screen) > 0.1) {
+      toast.error("Time Mismatch", {
+        description: "Productive + Non-Productive + Harmful must equal Total Screen Time",
+      });
+      return;
+    }
+
+    onUserDataUpdate({
+      screenTime: screen,
+      productiveTime: prod,
+      nonProductiveTime: nonProd,
+      harmfulTime: harm,
+    });
+    setIsInputMode(false);
+    
+    toast.success("Data Updated!", {
+      description: "Your dashboard has been updated with your screen time data.",
+    });
+  };
 
   useEffect(() => {
-    // Simulate AI classification alert
-    if (usageData.harmful > 0.5) {
-      toast.warning("Harmful Usage Detected", {
-        description: "Your usage pattern shows signs of harmful content exposure. Consider taking a break.",
-      });
+    if (!isInputMode && userData) {
+      // Simulate AI classification alert
+      if (harmful > 0.5) {
+        toast.warning("Harmful Usage Detected", {
+          description: "Your usage pattern shows signs of harmful content exposure. Consider taking a break.",
+        });
+      }
+      
+      if (totalHours > 5) {
+        toast.error("Usage Limit Exceeded", {
+          description: `You've spent ${totalHours.toFixed(1)} hours today. Time for a digital detox!`,
+        });
+      }
     }
-    
-    if (totalHours > 5) {
-      toast.error("Usage Limit Exceeded", {
-        description: `You've spent ${totalHours.toFixed(1)} hours today. Time for a digital detox!`,
-      });
-    }
-  }, [usageData, totalHours]);
+  }, [isInputMode, userData, totalHours, harmful]);
+
+  if (isInputMode) {
+    return (
+      <div className="container mx-auto px-4 py-8 max-w-3xl">
+        <Card className="border-border shadow-medium">
+          <CardHeader>
+            <CardTitle>Enter Your Screen Time Data</CardTitle>
+            <CardDescription>
+              Input your daily mobile usage to get personalized AI insights
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="space-y-2">
+                <Label htmlFor="screenTime">Total Screen Time (hours)</Label>
+                <Input
+                  id="screenTime"
+                  type="number"
+                  step="0.1"
+                  placeholder="e.g., 6.5"
+                  value={screenTime}
+                  onChange={(e) => setScreenTime(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="productiveTime">Productive Time (hours)</Label>
+                <Input
+                  id="productiveTime"
+                  type="number"
+                  step="0.1"
+                  placeholder="e.g., 2.5"
+                  value={productiveTime}
+                  onChange={(e) => setProductiveTime(e.target.value)}
+                  required
+                />
+                <p className="text-sm text-muted-foreground">Work, study, learning apps</p>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="nonProductiveTime">Non-Productive Time (hours)</Label>
+                <Input
+                  id="nonProductiveTime"
+                  type="number"
+                  step="0.1"
+                  placeholder="e.g., 3.0"
+                  value={nonProductiveTime}
+                  onChange={(e) => setNonProductiveTime(e.target.value)}
+                  required
+                />
+                <p className="text-sm text-muted-foreground">Social media, games, entertainment</p>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="harmfulTime">Harmful Time (hours)</Label>
+                <Input
+                  id="harmfulTime"
+                  type="number"
+                  step="0.1"
+                  placeholder="e.g., 1.0"
+                  value={harmfulTime}
+                  onChange={(e) => setHarmfulTime(e.target.value)}
+                  required
+                />
+                <p className="text-sm text-muted-foreground">Late night usage, addictive patterns</p>
+              </div>
+
+              <Button type="submit" className="w-full" size="lg">
+                Generate Dashboard
+              </Button>
+              
+              {userData && (
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  className="w-full" 
+                  onClick={() => setIsInputMode(false)}
+                >
+                  Cancel
+                </Button>
+              )}
+            </form>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold text-foreground mb-2">Usage Dashboard</h1>
-        <p className="text-muted-foreground">AI-powered insights into your mobile phone usage</p>
+      <div className="mb-8 flex justify-between items-start">
+        <div>
+          <h1 className="text-4xl font-bold text-foreground mb-2">Usage Dashboard</h1>
+          <p className="text-muted-foreground">AI-powered insights into your mobile phone usage</p>
+        </div>
+        <Button variant="outline" onClick={() => setIsInputMode(true)}>
+          Update Data
+        </Button>
       </div>
 
       {/* Stats Grid */}
@@ -74,7 +211,7 @@ export const Dashboard = () => {
             <CheckCircle2 className="w-4 h-4 text-secondary" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-secondary">{usageData.productive}h</div>
+            <div className="text-3xl font-bold text-secondary">{productive}h</div>
             <p className="text-xs text-muted-foreground mt-1">Work, learning, utilities</p>
           </CardContent>
         </Card>
@@ -85,7 +222,7 @@ export const Dashboard = () => {
             <AlertTriangle className="w-4 h-4 text-warning" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-warning">{usageData.harmful}h</div>
+            <div className="text-3xl font-bold text-warning">{harmful}h</div>
             <p className="text-xs text-muted-foreground mt-1">Harmful content detected</p>
           </CardContent>
         </Card>
@@ -99,7 +236,11 @@ export const Dashboard = () => {
             <CardDescription>AI-classified activity categories</CardDescription>
           </CardHeader>
           <CardContent>
-            <UsageChart data={usageData} />
+            <UsageChart data={{
+              productive,
+              nonProductive,
+              harmful
+            }} />
           </CardContent>
         </Card>
 
@@ -117,7 +258,7 @@ export const Dashboard = () => {
                 </div>
                 <Badge variant="secondary">Healthy</Badge>
               </div>
-              <Progress value={(usageData.productive / totalHours) * 100} className="bg-secondary/20" />
+              <Progress value={(productive / totalHours) * 100} className="bg-secondary/20" />
               <p className="text-xs text-muted-foreground">Work tools, educational content, utilities</p>
             </div>
 
@@ -129,7 +270,7 @@ export const Dashboard = () => {
                 </div>
                 <Badge variant="outline" className="border-warning text-warning">Moderate</Badge>
               </div>
-              <Progress value={(usageData.nonProductive / totalHours) * 100} className="bg-warning/20" />
+              <Progress value={(nonProductive / totalHours) * 100} className="bg-warning/20" />
               <p className="text-xs text-muted-foreground">Social media, entertainment, casual browsing</p>
             </div>
 
@@ -141,7 +282,7 @@ export const Dashboard = () => {
                 </div>
                 <Badge variant="destructive">Alert</Badge>
               </div>
-              <Progress value={(usageData.harmful / totalHours) * 100} className="bg-destructive/20" />
+              <Progress value={(harmful / totalHours) * 100} className="bg-destructive/20" />
               <p className="text-xs text-muted-foreground">Addictive patterns, late-night usage, excessive gaming</p>
             </div>
           </CardContent>

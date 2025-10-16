@@ -7,15 +7,23 @@ import { Navigation } from "@/components/Navigation";
 
 type Section = "home" | "dashboard" | "survey" | "awareness";
 
+export interface UserData {
+  screenTime: number;
+  productiveTime: number;
+  nonProductiveTime: number;
+  harmfulTime: number;
+}
+
 const Index = () => {
   const [activeSection, setActiveSection] = useState<Section>("home");
+  const [userData, setUserData] = useState<UserData | null>(null);
 
   const renderSection = () => {
     switch (activeSection) {
       case "home":
         return <Hero onNavigate={setActiveSection} />;
       case "dashboard":
-        return <Dashboard />;
+        return <Dashboard userData={userData} onUserDataUpdate={setUserData} />;
       case "survey":
         return <Survey />;
       case "awareness":
