@@ -4,6 +4,7 @@ import { Dashboard } from "@/components/Dashboard";
 import { Survey } from "@/components/Survey";
 import { Awareness } from "@/components/Awareness";
 import { Navigation } from "@/components/Navigation";
+import { AnimatedBackground } from "@/components/AnimatedBackground";
 
 type Section = "home" | "dashboard" | "survey" | "awareness";
 
@@ -34,7 +35,8 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-subtle">
+    <div className="min-h-screen bg-gradient-subtle relative">
+      <AnimatedBackground />
       <Navigation activeSection={activeSection} onNavigate={setActiveSection} />
       <main className="pt-16">
         {renderSection()}

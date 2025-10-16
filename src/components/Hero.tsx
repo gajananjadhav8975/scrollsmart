@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Shield, TrendingDown, Brain } from "lucide-react";
+import { AnimatedCounter } from "./AnimatedCounter";
 
 type Section = "home" | "dashboard" | "survey" | "awareness";
 
@@ -10,6 +11,9 @@ interface HeroProps {
 export const Hero = ({ onNavigate }: HeroProps) => {
   return (
     <div className="relative overflow-hidden">
+      {/* Animated gradient background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-secondary/5 to-warning/5 animate-pulse" />
+      
       {/* Hero Section */}
       <section className="relative py-20 px-4">
         <div className="container mx-auto max-w-6xl">
@@ -59,8 +63,8 @@ export const Hero = ({ onNavigate }: HeroProps) => {
           </h2>
           
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="p-6 rounded-xl bg-card border border-border shadow-soft hover:shadow-medium transition-shadow">
-              <div className="w-12 h-12 rounded-lg bg-gradient-hero flex items-center justify-center mb-4">
+            <div className="group p-6 rounded-xl bg-card border border-border shadow-soft hover:shadow-strong transition-all duration-300 hover:-translate-y-2 hover:scale-105">
+              <div className="w-12 h-12 rounded-lg bg-gradient-hero flex items-center justify-center mb-4 group-hover:animate-pulse">
                 <Shield className="w-6 h-6 text-primary-foreground" />
               </div>
               <h3 className="text-xl font-semibold mb-2 text-foreground">AI-Powered Detection</h3>
@@ -69,8 +73,8 @@ export const Hero = ({ onNavigate }: HeroProps) => {
               </p>
             </div>
             
-            <div className="p-6 rounded-xl bg-card border border-border shadow-soft hover:shadow-medium transition-shadow">
-              <div className="w-12 h-12 rounded-lg bg-gradient-wellness flex items-center justify-center mb-4">
+            <div className="group p-6 rounded-xl bg-card border border-border shadow-soft hover:shadow-strong transition-all duration-300 hover:-translate-y-2 hover:scale-105">
+              <div className="w-12 h-12 rounded-lg bg-gradient-wellness flex items-center justify-center mb-4 group-hover:animate-pulse">
                 <TrendingDown className="w-6 h-6 text-secondary-foreground" />
               </div>
               <h3 className="text-xl font-semibold mb-2 text-foreground">Smart Alerts</h3>
@@ -79,8 +83,8 @@ export const Hero = ({ onNavigate }: HeroProps) => {
               </p>
             </div>
             
-            <div className="p-6 rounded-xl bg-card border border-border shadow-soft hover:shadow-medium transition-shadow">
-              <div className="w-12 h-12 rounded-lg bg-gradient-warning flex items-center justify-center mb-4">
+            <div className="group p-6 rounded-xl bg-card border border-border shadow-soft hover:shadow-strong transition-all duration-300 hover:-translate-y-2 hover:scale-105">
+              <div className="w-12 h-12 rounded-lg bg-gradient-warning flex items-center justify-center mb-4 group-hover:animate-pulse">
                 <Brain className="w-6 h-6 text-warning-foreground" />
               </div>
               <h3 className="text-xl font-semibold mb-2 text-foreground">Behavioral Insights</h3>
@@ -101,18 +105,24 @@ export const Hero = ({ onNavigate }: HeroProps) => {
           </div>
           
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center p-8 rounded-xl bg-destructive/10 border border-destructive/20">
-              <div className="text-5xl font-bold text-destructive mb-2">65%</div>
+            <div className="text-center p-8 rounded-xl bg-destructive/10 border border-destructive/20 hover:scale-105 transition-transform">
+              <div className="text-5xl font-bold text-destructive mb-2">
+                <AnimatedCounter value={65} suffix="%" />
+              </div>
               <p className="text-foreground font-medium">Spend over 5 hours daily</p>
             </div>
             
-            <div className="text-center p-8 rounded-xl bg-warning/10 border border-warning/20">
-              <div className="text-5xl font-bold text-warning mb-2">40%</div>
+            <div className="text-center p-8 rounded-xl bg-warning/10 border border-warning/20 hover:scale-105 transition-transform">
+              <div className="text-5xl font-bold text-warning mb-2">
+                <AnimatedCounter value={40} suffix="%" />
+              </div>
               <p className="text-foreground font-medium">Experience sleep issues</p>
             </div>
             
-            <div className="text-center p-8 rounded-xl bg-primary/10 border border-primary/20">
-              <div className="text-5xl font-bold text-primary mb-2">58%</div>
+            <div className="text-center p-8 rounded-xl bg-primary/10 border border-primary/20 hover:scale-105 transition-transform">
+              <div className="text-5xl font-bold text-primary mb-2">
+                <AnimatedCounter value={58} suffix="%" />
+              </div>
               <p className="text-foreground font-medium">Unaware of screen time features</p>
             </div>
           </div>

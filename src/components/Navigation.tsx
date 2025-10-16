@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Smartphone, BarChart3, ClipboardList, Lightbulb } from "lucide-react";
+import { Smartphone, BarChart3, ClipboardList, Lightbulb, Moon, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
 
 type Section = "home" | "dashboard" | "survey" | "awareness";
 
@@ -9,15 +10,35 @@ interface NavigationProps {
 }
 
 export const Navigation = ({ activeSection, onNavigate }: NavigationProps) => {
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    const isDark = document.documentElement.classList.contains("dark");
+    setDarkMode(isDark);
+  }, []);
+
+  const toggleDarkMode = () => {
+    document.documentElement.classList.toggle("dark");
+    setDarkMode(!darkMode);
+  };
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-card/80 backdrop-blur-lg border-b border-border shadow-soft">
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Smartphone className="w-6 h-6 text-primary" />
+          <Smartphone className="w-6 h-6 text-primary animate-pulse" />
           <span className="text-lg font-bold text-foreground">MindfulMobile</span>
         </div>
         
         <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleDarkMode}
+            className="hover-scale"
+          >
+            {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+          </Button>
           <Button
             variant={activeSection === "home" ? "default" : "ghost"}
             size="sm"

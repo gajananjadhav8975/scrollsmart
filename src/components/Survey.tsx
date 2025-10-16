@@ -7,6 +7,8 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { ClipboardCheck } from "lucide-react";
+import confetti from "canvas-confetti";
+import { AnimatedCounter } from "./AnimatedCounter";
 
 export const Survey = () => {
   const [formData, setFormData] = useState({
@@ -33,6 +35,13 @@ export const Survey = () => {
     
     toast.success("Survey Submitted!", {
       description: "Thank you for contributing to our research. Your data helps us build better digital wellness tools.",
+    });
+
+    // Trigger confetti
+    confetti({
+      particleCount: 150,
+      spread: 100,
+      origin: { y: 0.6 },
     });
     
     // Reset form
@@ -199,21 +208,25 @@ export const Survey = () => {
 
       {/* Survey Info */}
       <div className="mt-8 grid md:grid-cols-3 gap-6">
-        <Card className="border-border shadow-soft">
+        <Card className="border-border shadow-soft hover:shadow-medium transition-all hover:-translate-y-1">
           <CardContent className="pt-6 text-center">
-            <div className="text-3xl font-bold text-primary mb-2">100+</div>
+            <div className="text-3xl font-bold text-primary mb-2">
+              <AnimatedCounter value={100} suffix="+" />
+            </div>
             <p className="text-sm text-muted-foreground">Survey Participants</p>
           </CardContent>
         </Card>
-        <Card className="border-border shadow-soft">
+        <Card className="border-border shadow-soft hover:shadow-medium transition-all hover:-translate-y-1">
           <CardContent className="pt-6 text-center">
             <div className="text-3xl font-bold text-secondary mb-2">15-35</div>
             <p className="text-sm text-muted-foreground">Age Range</p>
           </CardContent>
         </Card>
-        <Card className="border-border shadow-soft">
+        <Card className="border-border shadow-soft hover:shadow-medium transition-all hover:-translate-y-1">
           <CardContent className="pt-6 text-center">
-            <div className="text-3xl font-bold text-warning mb-2">100%</div>
+            <div className="text-3xl font-bold text-warning mb-2">
+              <AnimatedCounter value={100} suffix="%" />
+            </div>
             <p className="text-sm text-muted-foreground">Anonymous</p>
           </CardContent>
         </Card>

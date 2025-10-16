@@ -59,10 +59,10 @@ export const Awareness = () => {
         <h2 className="text-3xl font-bold text-foreground mb-6 text-center">
           Digital Wellbeing Tips
         </h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <Card className="border-border shadow-soft hover:shadow-medium transition-shadow">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Card className="border-border shadow-soft hover:shadow-strong transition-all duration-300 hover:-translate-y-2 group">
             <CardHeader>
-              <Moon className="w-8 h-8 text-primary mb-2" />
+              <Moon className="w-8 h-8 text-primary mb-2 group-hover:animate-pulse" />
               <CardTitle className="text-lg">Better Sleep</CardTitle>
             </CardHeader>
             <CardContent>
@@ -72,9 +72,9 @@ export const Awareness = () => {
             </CardContent>
           </Card>
 
-          <Card className="border-border shadow-soft hover:shadow-medium transition-shadow">
+          <Card className="border-border shadow-soft hover:shadow-strong transition-all duration-300 hover:-translate-y-2 group">
             <CardHeader>
-              <Battery className="w-8 h-8 text-secondary mb-2" />
+              <Battery className="w-8 h-8 text-secondary mb-2 group-hover:animate-pulse" />
               <CardTitle className="text-lg">Take Breaks</CardTitle>
             </CardHeader>
             <CardContent>
@@ -84,9 +84,9 @@ export const Awareness = () => {
             </CardContent>
           </Card>
 
-          <Card className="border-border shadow-soft hover:shadow-medium transition-shadow">
+          <Card className="border-border shadow-soft hover:shadow-strong transition-all duration-300 hover:-translate-y-2 group">
             <CardHeader>
-              <Brain className="w-8 h-8 text-warning mb-2" />
+              <Brain className="w-8 h-8 text-warning mb-2 group-hover:animate-pulse" />
               <CardTitle className="text-lg">Mindful Usage</CardTitle>
             </CardHeader>
             <CardContent>
@@ -96,9 +96,9 @@ export const Awareness = () => {
             </CardContent>
           </Card>
 
-          <Card className="border-border shadow-soft hover:shadow-medium transition-shadow">
+          <Card className="border-border shadow-soft hover:shadow-strong transition-all duration-300 hover:-translate-y-2 group">
             <CardHeader>
-              <Heart className="w-8 h-8 text-destructive mb-2" />
+              <Heart className="w-8 h-8 text-destructive mb-2 group-hover:animate-pulse" />
               <CardTitle className="text-lg">Real Connections</CardTitle>
             </CardHeader>
             <CardContent>

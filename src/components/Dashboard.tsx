@@ -9,6 +9,9 @@ import { Smartphone, Clock, AlertTriangle, CheckCircle2, TrendingUp } from "luci
 import { UsageChart } from "./UsageChart";
 import { toast } from "sonner";
 import { UserData } from "@/pages/Index";
+import confetti from "canvas-confetti";
+import { AnimatedCounter } from "./AnimatedCounter";
+import { AchievementBadge } from "./AchievementBadge";
 
 interface DashboardProps {
   userData: UserData | null;
@@ -29,6 +32,15 @@ export const Dashboard = ({ userData, onUserDataUpdate }: DashboardProps) => {
   const harmful = userData?.harmfulTime ?? 0.8;
   
   const healthScore = Math.round((productive / totalHours) * 100);
+
+  const triggerConfetti = () => {
+    confetti({
+      particleCount: 100,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ['#4F8FE8', '#2D9D78', '#F59E0B'],
+    });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -62,6 +74,12 @@ export const Dashboard = ({ userData, onUserDataUpdate }: DashboardProps) => {
     toast.success("Data Updated!", {
       description: "Your dashboard has been updated with your screen time data.",
     });
+    
+    // Trigger confetti if good health score
+    const healthScore = 100 - ((harm / screen) * 100);
+    if (healthScore >= 75) {
+      setTimeout(triggerConfetti, 500);
+    }
   };
 
   useEffect(() => {
@@ -183,54 +201,70 @@ export const Dashboard = ({ userData, onUserDataUpdate }: DashboardProps) => {
 
       {/* Stats Grid */}
       <div className="grid md:grid-cols-4 gap-6 mb-8">
-        <Card className="border-border shadow-soft hover:shadow-medium transition-shadow">
+        <Card className="border-border shadow-soft hover:shadow-medium transition-all hover:-translate-y-1">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">Total Screen Time</CardTitle>
             <Clock className="w-4 h-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-foreground">{totalHours.toFixed(1)}h</div>
+            <div className="text-3xl font-bold text-foreground">
+              <AnimatedCounter value={totalHours} suffix="h" />
+            </div>
             <p className="text-xs text-muted-foreground mt-1">Today's usage</p>
           </CardContent>
         </Card>
 
-        <Card className="border-border shadow-soft hover:shadow-medium transition-shadow">
+        <Card className="border-border shadow-soft hover:shadow-medium transition-all hover:-translate-y-1">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">Health Score</CardTitle>
             <TrendingUp className="w-4 h-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-secondary">{healthScore}%</div>
+            <div className="text-3xl font-bold text-secondary">
+              <AnimatedCounter value={healthScore} suffix="%" />
+            </div>
             <Progress value={healthScore} className="mt-2" />
           </CardContent>
         </Card>
 
-        <Card className="border-border shadow-soft hover:shadow-medium transition-shadow">
+        <Card className="border-border shadow-soft hover:shadow-medium transition-all hover:-translate-y-1">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">Productive Time</CardTitle>
             <CheckCircle2 className="w-4 h-4 text-secondary" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-secondary">{productive}h</div>
+            <div className="text-3xl font-bold text-secondary">
+              <AnimatedCounter value={productive} suffix="h" />
+            </div>
             <p className="text-xs text-muted-foreground mt-1">Work, learning, utilities</p>
           </CardContent>
         </Card>
 
-        <Card className="border-border shadow-soft hover:shadow-medium transition-shadow">
+        <Card className="border-border shadow-soft hover:shadow-medium transition-all hover:-translate-y-1">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">Warnings</CardTitle>
             <AlertTriangle className="w-4 h-4 text-warning" />
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-warning">{harmful}h</div>
+            <div className="text-3xl font-bold text-warning">
+              <AnimatedCounter value={harmful} suffix="h" />
+            </div>
             <p className="text-xs text-muted-foreground mt-1">Harmful content detected</p>
           </CardContent>
         </Card>
       </div>
 
+      {/* Achievement Badges */}
+      <div className="mb-8">
+        <AchievementBadge 
+          healthScore={healthScore} 
+          productivePercentage={(productive / totalHours) * 100}
+        />
+      </div>
+
       {/* Charts and Details */}
       <div className="grid md:grid-cols-2 gap-6">
-        <Card className="border-border shadow-soft">
+        <Card className="border-border shadow-soft hover:shadow-strong transition-all duration-300">
           <CardHeader>
             <CardTitle>Usage Breakdown</CardTitle>
             <CardDescription>AI-classified activity categories</CardDescription>
@@ -244,7 +278,7 @@ export const Dashboard = ({ userData, onUserDataUpdate }: DashboardProps) => {
           </CardContent>
         </Card>
 
-        <Card className="border-border shadow-soft">
+        <Card className="border-border shadow-soft hover:shadow-strong transition-all duration-300">
           <CardHeader>
             <CardTitle>AI Classification Results</CardTitle>
             <CardDescription>Real-time analysis of your usage patterns</CardDescription>
