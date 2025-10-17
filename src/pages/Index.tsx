@@ -15,6 +15,14 @@ import { DetoxCalendar } from "@/components/DetoxCalendar";
 import { NewsletterPopup } from "@/components/NewsletterPopup";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { BackToTop } from "@/components/BackToTop";
+import { LoadingScreen } from "@/components/LoadingScreen";
+import { BackgroundMusic } from "@/components/BackgroundMusic";
+import { Footer } from "@/components/Footer";
+import { SectionReactions } from "@/components/SectionReactions";
+import { CursorTrail } from "@/components/CursorTrail";
+import { FloatingSocialIcons } from "@/components/FloatingSocialIcons";
+import { ScrollProgressCircle } from "@/components/ScrollProgressCircle";
+import { ParallaxBackground } from "@/components/ParallaxBackground";
 
 type Section = "home" | "dashboard" | "survey" | "awareness";
 
@@ -28,6 +36,7 @@ export interface UserData {
 const Index = () => {
   const [activeSection, setActiveSection] = useState<Section>("home");
   const [userData, setUserData] = useState<UserData | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   const renderSection = () => {
     switch (activeSection) {
@@ -35,23 +44,42 @@ const Index = () => {
         return (
           <>
             <Hero onNavigate={setActiveSection} />
+            <SectionReactions sectionName="Hero" />
             <ScrollTimeTracker />
+            <SectionReactions sectionName="Scroll Time Tracker" />
             <InstagramVsReality />
+            <SectionReactions sectionName="Instagram vs Reality" />
             <DigitalHealthQuiz />
+            <SectionReactions sectionName="Digital Health Quiz" />
             <MindfulnessTimer />
+            <SectionReactions sectionName="Mindfulness Timer" />
             <ScrollControlGame />
+            <SectionReactions sectionName="Scroll Control Game" />
             <LiveCounter />
+            <SectionReactions sectionName="Live Counter" />
             <DetoxCalendar />
+            <SectionReactions sectionName="Detox Calendar" />
           </>
         );
       case "dashboard":
-        return <Dashboard userData={userData} onUserDataUpdate={setUserData} />;
+        return (
+          <>
+            <Dashboard userData={userData} onUserDataUpdate={setUserData} />
+            <SectionReactions sectionName="Dashboard" />
+          </>
+        );
       case "survey":
-        return <Survey />;
+        return (
+          <>
+            <Survey />
+            <SectionReactions sectionName="Survey" />
+          </>
+        );
       case "awareness":
         return (
           <>
             <Awareness />
+            <SectionReactions sectionName="Awareness" />
             <ScrollTimeTracker />
             <MindfulnessTimer />
           </>
@@ -61,16 +89,26 @@ const Index = () => {
     }
   };
 
+  if (isLoading) {
+    return <LoadingScreen onLoadingComplete={() => setIsLoading(false)} />;
+  }
+
   return (
-    <div className="min-h-screen bg-gradient-subtle relative">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-cyan-50 dark:from-purple-950 dark:via-pink-950 dark:to-cyan-950 relative overflow-x-hidden">
+      <CursorTrail />
       <ScrollProgress />
+      <ParallaxBackground />
+      <FloatingSocialIcons />
       <AnimatedBackground />
       <Navigation activeSection={activeSection} onNavigate={setActiveSection} />
       <NewsletterPopup />
+      <BackgroundMusic />
+      <ScrollProgressCircle />
       <BackToTop />
-      <main className="pt-16">
+      <main className="pt-16 relative z-10">
         {renderSection()}
       </main>
+      <Footer />
     </div>
   );
 };

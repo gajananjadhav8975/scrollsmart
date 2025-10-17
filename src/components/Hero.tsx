@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Shield, TrendingDown, Brain } from "lucide-react";
 import { AnimatedCounter } from "./AnimatedCounter";
+import { useState, useEffect } from "react";
 
 type Section = "home" | "dashboard" | "survey" | "awareness";
 
@@ -9,6 +10,15 @@ interface HeroProps {
 }
 
 export const Hero = ({ onNavigate }: HeroProps) => {
+  const [currentText, setCurrentText] = useState(0);
+  const headlines = ["Scroll Smart", "Stay Focused", "Live Real", "Be DigiWise"];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentText((prev) => (prev + 1) % headlines.length);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
   return (
     <div className="relative overflow-hidden">
       {/* Animated gradient background */}
@@ -23,10 +33,15 @@ export const Hero = ({ onNavigate }: HeroProps) => {
             </div>
             
             <h1 className="text-5xl md:text-7xl font-bold text-foreground leading-tight">
-              Control Your Phone
+              <span className="relative inline-block">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 animate-gradient-x">
+                  {headlines[currentText]}
+                </span>
+                <span className="absolute -inset-1 bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 blur-lg animate-pulse"></span>
+              </span>
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-hero">
-                Before It Controls You
+                Control Your Digital Life 📱✨
               </span>
             </h1>
             
@@ -38,10 +53,11 @@ export const Hero = ({ onNavigate }: HeroProps) => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6">
               <Button 
                 size="lg" 
-                className="gap-2 bg-gradient-hero hover:opacity-90 transition-opacity"
+                className="gap-2 bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 hover:opacity-90 transition-all animate-bounce-slow shadow-lg shadow-purple-500/50"
                 onClick={() => onNavigate("dashboard")}
               >
                 Get Started <ArrowRight className="w-4 h-4" />
+                <span className="absolute inset-0 rounded-lg bg-gradient-to-r from-pink-400 to-cyan-400 opacity-0 hover:opacity-30 blur-xl transition-opacity"></span>
               </Button>
               <Button 
                 size="lg" 
