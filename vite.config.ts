@@ -17,27 +17,40 @@ export default defineConfig(({ mode }) => ({
       registerType: 'autoUpdate',
       includeAssets: ['robots.txt'],
       manifest: {
-        name: 'ScrollSmart',
+        name: 'ScrollSmart – Balance Your Digital Life',
         short_name: 'ScrollSmart',
-        description: 'Balance your digital life and real happiness',
-        theme_color: '#a855f7',
-        background_color: '#1a1a2e',
+        description: 'Helping you balance digital life and real happiness. Track screen time, take healthy breaks, and build better digital habits.',
+        theme_color: '#7c3aed',
+        background_color: '#0f172a',
         display: 'standalone',
         orientation: 'portrait',
         scope: '/',
         start_url: '/',
         icons: [
           {
-            src: 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📱</text></svg>',
+            src: '/icon-192.png',
             sizes: '192x192',
-            type: 'image/svg+xml',
+            type: 'image/png',
             purpose: 'any maskable'
           },
           {
-            src: 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📱</text></svg>',
+            src: '/icon-512.png',
             sizes: '512x512',
-            type: 'image/svg+xml',
+            type: 'image/png',
             purpose: 'any maskable'
+          }
+        ],
+        categories: ['health', 'lifestyle', 'productivity'],
+        shortcuts: [
+          {
+            name: 'Start Monitoring',
+            url: '/',
+            description: 'Track your app usage'
+          },
+          {
+            name: 'View Dashboard',
+            url: '/',
+            description: 'Check your progress'
           }
         ]
       },

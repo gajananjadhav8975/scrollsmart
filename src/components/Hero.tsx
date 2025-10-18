@@ -34,10 +34,10 @@ export const Hero = ({ onNavigate }: HeroProps) => {
             
             <h1 className="text-5xl md:text-7xl font-bold text-foreground leading-tight">
               <span className="relative inline-block">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 animate-gradient-x">
+                <div className="absolute -inset-4 bg-gradient-to-r from-purple-500/30 via-pink-500/30 to-cyan-500/30 rounded-full blur-3xl animate-pulse"></div>
+                <span className="relative text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 animate-gradient-x drop-shadow-[0_0_30px_rgba(168,85,247,0.8)]">
                   {headlines[currentText]}
                 </span>
-                <span className="absolute -inset-1 bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-cyan-500/20 blur-lg animate-pulse"></span>
               </span>
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-hero">

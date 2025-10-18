@@ -6,6 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { Slider } from "@/components/ui/slider";
 import { Smartphone, Clock, AlertCircle, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useNotifications } from "@/hooks/useNotifications";
 
 interface AppLimit {
   name: string;
@@ -33,6 +34,7 @@ export const AppMonitoring = () => {
   const [totalTime, setTotalTime] = useState(0);
   const [lastReminder, setLastReminder] = useState(0);
   const { toast } = useToast();
+  const { sendNotification } = useNotifications();
 
   useEffect(() => {
     const hasSeenWelcome = localStorage.getItem("scrollsmart_seen_welcome");
@@ -60,11 +62,13 @@ export const AppMonitoring = () => {
           // Check for 30-minute reminders
           if (newTime % 30 === 0 && newTime !== lastReminder) {
             setLastReminder(newTime);
+            const message = `You've been on your phone for ${newTime} minutes. Time for a short break?`;
             toast({
               title: "Hey 👋 ScrollSmart here!",
-              description: `You've been on your phone for ${newTime} minutes. Time for a short break?`,
+              description: message,
               duration: 10000,
             });
+            sendNotification("👋 Hey! ScrollSmart here", message);
           }
           
           return newTime;
@@ -77,11 +81,13 @@ export const AppMonitoring = () => {
               const newUsed = Math.min(app.used + 1, app.limit);
               
               if (newUsed === app.limit && app.used < app.limit) {
+                const message = "Take a breather 😌";
                 toast({
                   title: `⚠️ Limit reached on ${app.name}`,
-                  description: "Take a breather 😌",
+                  description: message,
                   duration: 10000,
                 });
+                sendNotification(`⚠️ ${app.name} Limit Reached`, message);
               }
               
               return { ...app, used: newUsed };
