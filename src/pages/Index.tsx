@@ -23,6 +23,8 @@ import { CursorTrail } from "@/components/CursorTrail";
 import { FloatingSocialIcons } from "@/components/FloatingSocialIcons";
 import { ScrollProgressCircle } from "@/components/ScrollProgressCircle";
 import { ParallaxBackground } from "@/components/ParallaxBackground";
+import { AboutProject } from "@/components/AboutProject";
+import { AppMonitoring } from "@/components/AppMonitoring";
 
 type Section = "home" | "dashboard" | "survey" | "awareness";
 
@@ -59,6 +61,8 @@ const Index = () => {
             <SectionReactions sectionName="Live Counter" />
             <DetoxCalendar />
             <SectionReactions sectionName="Detox Calendar" />
+            <AboutProject />
+            <SectionReactions sectionName="About Project" />
           </>
         );
       case "dashboard":
@@ -105,6 +109,7 @@ const Index = () => {
       <BackgroundMusic />
       <ScrollProgressCircle />
       <BackToTop />
+      <AppMonitoring />
       <main className="pt-16 relative z-10">
         {renderSection()}
       </main>

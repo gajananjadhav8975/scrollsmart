@@ -106,6 +106,21 @@ All colors MUST be HSL.
   body {
     @apply bg-background text-foreground transition-colors duration-300;
   }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+      --background: 222 47% 11%;
+      --foreground: 210 40% 98%;
+      --card: 217 33% 17%;
+      --card-foreground: 210 40% 98%;
+      --popover: 217 33% 17%;
+      --popover-foreground: 210 40% 98%;
+      --muted: 217 33% 20%;
+      --muted-foreground: 215 20% 65%;
+      --border: 217 33% 17%;
+      --input: 217 33% 17%;
+    }
+  }
 }
 
 @layer utilities {
