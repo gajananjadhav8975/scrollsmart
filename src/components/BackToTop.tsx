@@ -40,8 +40,9 @@ export const BackToTop = () => {
     <Button
       onClick={scrollToTop}
       size="icon"
-      className={`fixed right-8 z-50 h-14 w-14 rounded-full shadow-strong bg-gradient-to-br from-orange-500 via-red-500 to-pink-500 hover:scale-110 transition-all duration-300 ${
-        isLaunching ? "bottom-[100vh] scale-150" : "bottom-8"
+      aria-label="Back to top"
+      className={`fixed right-4 z-40 h-12 w-12 rounded-full shadow-strong bg-gradient-to-br from-orange-500 via-red-500 to-pink-500 hover:scale-110 transition-all duration-300 ${
+        isLaunching ? "bottom-[100vh] scale-150" : "bottom-20"
       }`}
       style={{
         transition: isLaunching ? "all 1s ease-in" : "all 0.3s ease-out",
