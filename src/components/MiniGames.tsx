@@ -2,30 +2,12 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Brain, Wind, Sparkles, Circle } from "lucide-react";
-import confetti from "canvas-confetti";
+import { BreathingGame } from "./BreathingGame";
+import { FocusDotsGame } from "./FocusDotsGame";
+import { MemoryMatchGame } from "./MemoryMatchGame";
 
 export const MiniGames = () => {
-  const [breathCount, setBreathCount] = useState(0);
-  const [memoryCards, setMemoryCards] = useState<string[]>([]);
   const [activeGame, setActiveGame] = useState<string | null>(null);
-
-  const startBreathingExercise = () => {
-    setActiveGame("breathing");
-    let count = 0;
-    const interval = setInterval(() => {
-      count++;
-      setBreathCount(count);
-      if (count >= 5) {
-        clearInterval(interval);
-        confetti({
-          particleCount: 50,
-          spread: 60,
-          origin: { y: 0.6 },
-        });
-        setTimeout(() => setActiveGame(null), 2000);
-      }
-    }, 4000); // 4 seconds per breath cycle
-  };
 
   const games = [
     {
@@ -34,15 +16,15 @@ export const MiniGames = () => {
       description: "5 calm breaths",
       icon: Wind,
       color: "from-cyan-500/20 to-blue-500/20",
-      action: startBreathingExercise,
+      emoji: "🫁",
     },
     {
       id: "mindful",
       title: "Mindful Moment",
-      description: "30-second pause",
+      description: "Guided meditation",
       icon: Sparkles,
       color: "from-purple-500/20 to-pink-500/20",
-      action: () => alert("Take 3 deep breaths and notice 3 things around you 🧘‍♀️"),
+      emoji: "🧘‍♀️",
     },
     {
       id: "focus",
@@ -50,7 +32,7 @@ export const MiniGames = () => {
       description: "Eye relaxation",
       icon: Circle,
       color: "from-green-500/20 to-emerald-500/20",
-      action: () => alert("Follow the dot with your eyes for 20 seconds 👀"),
+      emoji: "👁️",
     },
     {
       id: "brain",
@@ -58,7 +40,7 @@ export const MiniGames = () => {
       description: "Quick puzzle",
       icon: Brain,
       color: "from-yellow-500/20 to-orange-500/20",
-      action: () => alert("Coming soon: Memory card game! 🎮"),
+      emoji: "🧠",
     },
   ];
 
@@ -79,11 +61,12 @@ export const MiniGames = () => {
           return (
             <Card
               key={game.id}
-              className="border-border hover-scale overflow-hidden animate-in fade-in slide-in-from-bottom"
+              className="border-border hover-scale overflow-hidden animate-in fade-in slide-in-from-bottom cursor-pointer"
+              onClick={() => setActiveGame(game.id)}
             >
               <div className={`h-2 bg-gradient-to-r ${game.color}`} />
               <CardContent className="p-4 text-center">
-                <Icon className="w-10 h-10 mx-auto mb-3 text-primary" />
+                <div className="text-4xl mb-2 animate-bounce-slow">{game.emoji}</div>
                 <h3 className="text-sm font-semibold text-foreground mb-1">
                   {game.title}
                 </h3>
@@ -92,11 +75,9 @@ export const MiniGames = () => {
                 </p>
                 <Button
                   size="sm"
-                  onClick={game.action}
-                  disabled={activeGame === game.id}
-                  className="w-full"
+                  className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600"
                 >
-                  {activeGame === game.id ? "In Progress..." : "Start"}
+                  Play Now ✨
                 </Button>
               </CardContent>
             </Card>
@@ -104,21 +85,33 @@ export const MiniGames = () => {
         })}
       </div>
 
-      {activeGame === "breathing" && (
-        <Card className="border-primary shadow-glow animate-in fade-in zoom-in">
-          <CardContent className="p-8 text-center">
-            <Wind className="w-16 h-16 mx-auto mb-4 text-primary animate-pulse" />
-            <h3 className="text-2xl font-bold text-foreground mb-2">
-              Breathe In... Breathe Out...
-            </h3>
-            <p className="text-4xl font-bold text-primary animate-in zoom-in">
-              {breathCount} / 5
-            </p>
-            <p className="text-sm text-muted-foreground mt-4">
-              Follow the rhythm and relax 🧘‍♀️
-            </p>
-          </CardContent>
-        </Card>
+      {/* Game Modals */}
+      {activeGame === "breathing" && <BreathingGame onClose={() => setActiveGame(null)} />}
+      {activeGame === "focus" && <FocusDotsGame onClose={() => setActiveGame(null)} />}
+      {activeGame === "brain" && <MemoryMatchGame onClose={() => setActiveGame(null)} />}
+      
+      {activeGame === "mindful" && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 backdrop-blur-lg p-4">
+          <Card className="max-w-md w-full border-2 border-primary shadow-strong">
+            <CardContent className="p-8 text-center space-y-4">
+              <Sparkles className="w-16 h-16 mx-auto text-primary animate-pulse" />
+              <h3 className="text-2xl font-bold text-foreground">
+                Mindful Moment 🧘‍♀️
+              </h3>
+              <p className="text-muted-foreground">
+                Take 3 deep breaths and notice:
+              </p>
+              <div className="space-y-2 text-left bg-muted/50 p-4 rounded-lg">
+                <p>✨ 3 things you can see</p>
+                <p>👂 2 things you can hear</p>
+                <p>🤲 1 thing you can touch</p>
+              </div>
+              <Button onClick={() => setActiveGame(null)} className="w-full mt-4">
+                Done
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
       )}
     </div>
   );

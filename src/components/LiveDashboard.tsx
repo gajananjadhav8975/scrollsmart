@@ -13,19 +13,44 @@ export const LiveDashboard = () => {
   const [totalTime, setTotalTime] = useState(0);
 
   useEffect(() => {
-    // Simulate real-time data updates
-    const interval = setInterval(() => {
-      setLiveData((prev) => {
-        const total = prev.reduce((sum, item) => sum + item.value, 0);
-        const randomChange = Math.floor(Math.random() * 3);
-        const newData = [...prev];
-        newData[randomChange].value += Math.floor(Math.random() * 5);
-        return newData;
-      });
-      setTotalTime((prev) => prev + 1);
-    }, 5000);
+    // Track page visibility for real-time updates
+    let startTime = Date.now();
+    let interval: NodeJS.Timeout;
 
-    return () => clearInterval(interval);
+    const updateData = () => {
+      const currentTime = Date.now();
+      const elapsedMinutes = Math.floor((currentTime - startTime) / 60000);
+
+      setLiveData((prev) => {
+        const randomIndex = Math.floor(Math.random() * 3);
+        const increment = Math.floor(Math.random() * 3) + 1;
+        
+        return prev.map((item, index) => 
+          index === randomIndex 
+            ? { ...item, value: item.value + increment }
+            : item
+        );
+      });
+      
+      setTotalTime((prev) => prev + 1);
+    };
+
+    // Update every 3 seconds for more engaging feel
+    interval = setInterval(updateData, 3000);
+
+    // Track when user returns to tab
+    const handleVisibilityChange = () => {
+      if (!document.hidden) {
+        startTime = Date.now();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
   }, []);
 
   const total = liveData.reduce((sum, item) => sum + item.value, 0);

@@ -10,6 +10,7 @@ import { FloatingWidget } from "@/components/FloatingWidget";
 import { BackToTop } from "@/components/BackToTop";
 import { Onboarding } from "@/components/Onboarding";
 import { LiveDashboard } from "@/components/LiveDashboard";
+import { InstallPrompt } from "@/components/InstallPrompt";
 
 export interface UserData {
   screenTime: number;
@@ -62,6 +63,7 @@ const Index = () => {
         Skip to main content
       </a>
       <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-cyan-50 dark:from-purple-950 dark:via-pink-950 dark:to-cyan-950 relative overflow-x-hidden">
+        <InstallPrompt />
         <FloatingWidget />
         <main id="main-content" className="pt-4 pb-20 relative z-10 max-w-md mx-auto" tabIndex={-1}>
           {renderTab()}
