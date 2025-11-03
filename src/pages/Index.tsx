@@ -23,6 +23,9 @@ import { CursorTrail } from "@/components/CursorTrail";
 import { FloatingSocialIcons } from "@/components/FloatingSocialIcons";
 import { ScrollProgressCircle } from "@/components/ScrollProgressCircle";
 import { ParallaxBackground } from "@/components/ParallaxBackground";
+import { AIAssistant } from "@/components/AIAssistant";
+import { GamesHub } from "@/components/GamesHub";
+import { CookieConsent } from "@/components/CookieConsent";
 
 type Section = "home" | "dashboard" | "survey" | "awareness";
 
@@ -45,6 +48,8 @@ const Index = () => {
           <>
             <Hero onNavigate={setActiveSection} />
             <SectionReactions sectionName="Hero" />
+            <GamesHub />
+            <SectionReactions sectionName="Mind-Fresh Games" />
             <ScrollTimeTracker />
             <SectionReactions sectionName="Scroll Time Tracker" />
             <InstagramVsReality />
@@ -95,6 +100,9 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-cyan-50 dark:from-purple-950 dark:via-pink-950 dark:to-cyan-950 relative overflow-x-hidden">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded">
+        Skip to main content
+      </a>
       <CursorTrail />
       <ScrollProgress />
       <ParallaxBackground />
@@ -105,7 +113,9 @@ const Index = () => {
       <BackgroundMusic />
       <ScrollProgressCircle />
       <BackToTop />
-      <main className="pt-16 relative z-10">
+      <AIAssistant />
+      <CookieConsent />
+      <main id="main-content" className="pt-16 relative z-10">
         {renderSection()}
       </main>
       <Footer />
