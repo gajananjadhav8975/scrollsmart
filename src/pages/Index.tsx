@@ -25,7 +25,6 @@ import { ScrollProgressCircle } from "@/components/ScrollProgressCircle";
 import { ParallaxBackground } from "@/components/ParallaxBackground";
 import { AboutProject } from "@/components/AboutProject";
 import { AppMonitoring } from "@/components/AppMonitoring";
-import { PermissionsCenter } from "@/components/PermissionsCenter";
 
 type Section = "home" | "dashboard" | "survey" | "awareness";
 
@@ -111,7 +110,6 @@ const Index = () => {
       <ScrollProgressCircle />
       <BackToTop />
       <AppMonitoring />
-      <PermissionsCenter />
       <main className="pt-16 relative z-10">
         {renderSection()}
       </main>

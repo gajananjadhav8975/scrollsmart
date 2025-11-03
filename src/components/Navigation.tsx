@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Smartphone, BarChart3, ClipboardList, Lightbulb, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
-import { InstallPrompt } from "./InstallPrompt";
 
 type Section = "home" | "dashboard" | "survey" | "awareness";
 
@@ -50,13 +49,12 @@ export const Navigation = ({ activeSection, onNavigate }: NavigationProps) => {
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Smartphone className="w-8 h-8 text-primary animate-pulse" />
-          <span className="text-2xl font-bold bg-gradient-to-r from-purple-600 via-pink-500 to-cyan-500 bg-clip-text text-transparent animate-gradient-x animate-glow-pulse">
+          <span className="text-2xl font-bold bg-gradient-to-r from-purple-600 via-pink-500 to-cyan-500 bg-clip-text text-transparent animate-gradient-x">
             ScrollSmart
           </span>
         </div>
         
-        <div className="flex items-center gap-3">
-          <InstallPrompt />
+        <div className="flex items-center gap-2">
           <Button
             variant="ghost"
             size="icon"
