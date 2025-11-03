@@ -75,7 +75,7 @@ export const Hero = ({ onNavigate }: HeroProps) => {
       <section className="py-20 px-4 bg-card/50">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-            Why MindfulMobile?
+            Why ScrollSmart?
           </h2>
           
           <div className="grid md:grid-cols-3 gap-8">

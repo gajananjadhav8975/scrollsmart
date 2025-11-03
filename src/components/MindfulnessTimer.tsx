@@ -60,7 +60,7 @@ export const MindfulnessTimer = () => {
               <Flower2 className="w-16 h-16 text-secondary animate-pulse" />
             </div>
             <CardTitle className="text-4xl font-bold bg-gradient-wellness bg-clip-text text-transparent">
-              Digital Mindfulness Timer
+              Digital Wellness Timer
             </CardTitle>
             <p className="text-muted-foreground mt-2">
               Take a 30-second break to reset your mind
@@ -109,7 +109,7 @@ export const MindfulnessTimer = () => {
                   ✨ Well Done! ✨
                 </p>
                 <p className="text-lg text-muted-foreground">
-                  You've completed your mindfulness break. Feeling refreshed?
+                  You've completed your wellness break. Feeling refreshed?
                 </p>
               </div>
             )}

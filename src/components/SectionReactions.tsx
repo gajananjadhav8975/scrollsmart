@@ -10,7 +10,7 @@ const reactions = [
   { emoji: "😃", label: "Happy", message: "Glad you're enjoying this! Keep exploring! 🌟" },
   { emoji: "😐", label: "Neutral", message: "Want to learn more? Check out our quiz section! 📝" },
   { emoji: "😴", label: "Tired", message: "Feeling tired? Try our Digital Detox Challenge 💪" },
-  { emoji: "😢", label: "Sad", message: "We're here to help! Take a mindfulness break 🌿" },
+  { emoji: "😢", label: "Sad", message: "We're here to help! Take a relaxing break 🌿" },
 ];
 
 export const SectionReactions = ({ sectionName }: SectionReactionsProps) => {

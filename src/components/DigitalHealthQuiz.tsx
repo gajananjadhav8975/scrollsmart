@@ -71,7 +71,7 @@ export const DigitalHealthQuiz = () => {
         "Keep maintaining healthy boundaries!",
         "Share your tips with friends",
         "Help others achieve digital balance",
-        "Continue practicing mindful usage"
+        "Continue practicing smart usage"
       ]
     };
   };

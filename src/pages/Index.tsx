@@ -57,7 +57,7 @@ const Index = () => {
             <DigitalHealthQuiz />
             <SectionReactions sectionName="Digital Health Quiz" />
             <MindfulnessTimer />
-            <SectionReactions sectionName="Mindfulness Timer" />
+            <SectionReactions sectionName="Wellness Timer" />
             <ScrollControlGame />
             <SectionReactions sectionName="Scroll Control Game" />
             <LiveCounter />

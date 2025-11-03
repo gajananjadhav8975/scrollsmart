@@ -27,7 +27,7 @@ export const Navigation = ({ activeSection, onNavigate }: NavigationProps) => {
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Smartphone className="w-6 h-6 text-primary animate-pulse" />
-          <span className="text-lg font-bold text-foreground">MindfulMobile</span>
+          <span className="text-lg font-bold text-foreground">ScrollSmart</span>
         </div>
         
         <div className="flex items-center gap-2">

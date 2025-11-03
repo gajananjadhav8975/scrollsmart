@@ -87,7 +87,7 @@ export const Awareness = () => {
           <Card className="border-border shadow-soft hover:shadow-strong transition-all duration-300 hover:-translate-y-2 group">
             <CardHeader>
               <Brain className="w-8 h-8 text-warning mb-2 group-hover:animate-pulse" />
-              <CardTitle className="text-lg">Mindful Usage</CardTitle>
+              <CardTitle className="text-lg">Smart Usage</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">

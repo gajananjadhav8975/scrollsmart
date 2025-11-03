@@ -50,7 +50,7 @@ export const AIAssistant = () => {
 
     const responses = [
       "That's a great question! Try the Focus Mode for 10 minutes.",
-      `Your screen time today is ${Math.floor(screenTime / 60)} minutes. How about a mindful break?`,
+      `Your screen time today is ${Math.floor(screenTime / 60)} minutes. How about a relaxing break?`,
       "I notice you've been active. Want to try a relaxing game?",
       "Taking regular breaks helps improve productivity. Shall we start one?",
       "Your well-being matters! Let's explore some wellness features together."
