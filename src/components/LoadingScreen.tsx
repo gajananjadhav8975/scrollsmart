@@ -39,12 +39,8 @@ export const LoadingScreen = ({ onLoadingComplete }: LoadingScreenProps) => {
         </div>
         
         <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 animate-fade-in">
-          Powered by Awareness, Not Algorithms 😎
-        </h1>
-        
-        <p className="text-xl text-white/90 animate-fade-in" style={{ animationDelay: "0.3s" }}>
           Be Smart. Stay DigiWise 💙
-        </p>
+        </h1>
         
         <div className="flex gap-2 justify-center mt-6">
           {[0, 1, 2].map((i) => (

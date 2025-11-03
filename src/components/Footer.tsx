@@ -61,8 +61,8 @@ export const Footer = () => {
         </div>
 
         <div className="text-center text-white/60 text-sm border-t border-white/20 pt-6">
-          <p className="mb-2">© 2025 ScrollSmart | Designed by Govind Jadhav & Team | ENTC Dept</p>
-          <p className="text-white/50 text-xs">Be Smart. Stay DigiWise 💙</p>
+          <p>© 2025 MindfulMobile. Made with 💙 for digital wellbeing.</p>
+          <p className="mt-2">Be Smart. Stay DigiWise.</p>
         </div>
       </div>
     </footer>
