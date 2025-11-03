@@ -1,154 +1,179 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Download, X, Sparkles } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Smartphone, Download, CheckCircle2, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import confetti from "canvas-confetti";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
 export const InstallPrompt = () => {
+  const [showDialog, setShowDialog] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
-  const [showPrompt, setShowPrompt] = useState(false);
+  const [showBanner, setShowBanner] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
+    const hasSeenInstall = localStorage.getItem("scrollsmart_seen_install");
+    const isInstalled = window.matchMedia('(display-mode: standalone)').matches;
+
+    if (!hasSeenInstall && !isInstalled) {
+      setTimeout(() => setShowBanner(true), 30000); // Show after 30 seconds
+    }
+
     const handler = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
-      
-      // Show install prompt after 3 seconds if not dismissed before
-      setTimeout(() => {
-        const dismissed = localStorage.getItem("install_prompt_dismissed");
-        if (!dismissed) {
-          setShowPrompt(true);
-        }
-      }, 3000);
     };
 
-    window.addEventListener("beforeinstallprompt", handler);
+    window.addEventListener('beforeinstallprompt', handler);
 
-    // Check if already installed
-    if (window.matchMedia("(display-mode: standalone)").matches) {
-      setShowPrompt(false);
-    }
-
-    return () => window.removeEventListener("beforeinstallprompt", handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
   }, []);
 
   const handleInstall = async () => {
     if (!deferredPrompt) {
-      // Fallback for browsers that don't support beforeinstallprompt
       toast({
-        title: "📱 Install ScrollSmart",
-        description: "Tap the share button and select 'Add to Home Screen'",
-        duration: 8000,
+        title: "Install from Browser",
+        description: "Please use your browser's menu to add ScrollSmart to your home screen.",
+        duration: 7000,
       });
       return;
     }
 
-    await deferredPrompt.prompt();
+    deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
-
-    if (outcome === "accepted") {
-      confetti({
-        particleCount: 150,
-        spread: 100,
-        origin: { y: 0.6 },
-        colors: ['#7c3aed', '#06b6d4', '#facc15', '#10b981'],
-      });
-
+    
+    if (outcome === 'accepted') {
       toast({
-        title: "🎉 Awesome!",
-        description: "ScrollSmart is now installed on your device!",
+        title: "✅ ScrollSmart installed successfully!",
+        description: "You can now control your app limits anytime.",
         duration: 5000,
       });
+      localStorage.setItem("scrollsmart_seen_install", "true");
+      setShowDialog(false);
+      setShowBanner(false);
     }
-
+    
     setDeferredPrompt(null);
-    setShowPrompt(false);
   };
 
-  const handleDismiss = () => {
-    setShowPrompt(false);
-    localStorage.setItem("install_prompt_dismissed", "true");
+  const handleClose = () => {
+    setShowDialog(false);
+    localStorage.setItem("scrollsmart_seen_install", "true");
   };
-
-  if (!showPrompt && !deferredPrompt) return null;
 
   return (
     <>
-      {/* Floating Install Button */}
-      {!showPrompt && deferredPrompt && (
-        <div className="fixed top-4 right-4 z-50 animate-in slide-in-from-top duration-500">
-          <Button
-            onClick={() => setShowPrompt(true)}
-            className="gap-2 bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 hover:from-purple-600 hover:via-pink-600 hover:to-cyan-600 shadow-strong animate-bounce-slow"
-            size="lg"
-          >
-            <Download className="w-5 h-5" />
-            <span className="hidden sm:inline">Install App</span>
-            <Sparkles className="w-4 h-4 animate-pulse" />
-          </Button>
-        </div>
-      )}
+      {/* Header Install Button */}
+      <Button
+        onClick={() => setShowDialog(true)}
+        className="gap-2 bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-700 hover:to-cyan-700"
+        size="sm"
+      >
+        <Download className="w-4 h-4" />
+        Get the App
+      </Button>
 
-      {/* Install Prompt Card */}
-      {showPrompt && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[90%] animate-in slide-in-from-top duration-500">
-          <Card className="border-2 border-primary shadow-strong bg-gradient-to-br from-purple-500/10 via-pink-500/10 to-cyan-500/10 backdrop-blur-xl">
-            <CardContent className="p-6 relative">
+      {/* Install Banner */}
+      {showBanner && (
+        <div className="fixed bottom-0 left-0 right-0 z-50 bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-600 p-4 shadow-strong animate-slide-in-right">
+          <div className="container mx-auto flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Smartphone className="w-6 h-6 text-white animate-bounce" />
+              <p className="text-white font-medium">
+                Install ScrollSmart for full control 💪 — Tap to Download
+              </p>
+            </div>
+            <div className="flex gap-2">
               <Button
-                variant="ghost"
+                onClick={() => setShowDialog(true)}
                 size="sm"
-                onClick={handleDismiss}
-                className="absolute top-2 right-2 h-8 w-8 p-0"
+                className="bg-white text-purple-600 hover:bg-white/90"
+              >
+                Install
+              </Button>
+              <Button
+                onClick={() => {
+                  setShowBanner(false);
+                  localStorage.setItem("scrollsmart_seen_install", "true");
+                }}
+                size="sm"
+                variant="ghost"
+                className="text-white hover:bg-white/20"
               >
                 <X className="w-4 h-4" />
               </Button>
-
-              <div className="text-center space-y-4">
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <span className="text-4xl animate-bounce">📱</span>
-                  <Sparkles className="w-6 h-6 text-primary animate-pulse" />
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-bold text-foreground mb-2">
-                    Install ScrollSmart!
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    Get the full app experience - works offline, launches instantly, feels native! 🚀
-                  </p>
-                </div>
-
-                <Button
-                  onClick={handleInstall}
-                  className="w-full h-12 bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500 hover:from-purple-600 hover:via-pink-600 hover:to-cyan-600 text-white font-bold text-lg shadow-strong"
-                >
-                  <Download className="w-5 h-5 mr-2" />
-                  Install Now ✨
-                </Button>
-
-                <div className="flex items-center justify-center gap-4 text-xs text-muted-foreground pt-2">
-                  <div className="flex items-center gap-1">
-                    ⚡ Fast
-                  </div>
-                  <div className="flex items-center gap-1">
-                    📴 Offline
-                  </div>
-                  <div className="flex items-center gap-1">
-                    🔒 Secure
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </div>
       )}
+
+      {/* Install Dialog */}
+      <Dialog open={showDialog} onOpenChange={setShowDialog}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center gap-2">
+              <Smartphone className="w-8 h-8 text-primary animate-pulse" />
+              Install ScrollSmart
+            </DialogTitle>
+            <DialogDescription className="text-base pt-4">
+              Get faster access, full-screen experience, and smart reminders directly on your phone.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 pt-4">
+            <div className="bg-gradient-to-br from-purple-500/10 to-cyan-500/10 rounded-lg p-6 border border-purple-500/20">
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-green-500" />
+                  <p className="text-sm">Works offline</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-green-500" />
+                  <p className="text-sm">Native app experience</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-green-500" />
+                  <p className="text-sm">Smart notifications & reminders</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-green-500" />
+                  <p className="text-sm">Full control of app limits</p>
+                </div>
+              </div>
+            </div>
+
+            <Button
+              onClick={handleInstall}
+              className="w-full h-12 text-lg bg-gradient-to-r from-purple-600 via-pink-600 to-cyan-600 hover:from-purple-700 hover:via-pink-700 hover:to-cyan-700 animate-pulse"
+            >
+              <Download className="w-5 h-5 mr-2" />
+              Install on My Device
+            </Button>
+
+            <Button
+              variant="outline"
+              onClick={handleClose}
+              className="w-full"
+            >
+              Maybe Later
+            </Button>
+
+            <div className="pt-4 border-t border-border">
+              <p className="text-xs text-center text-muted-foreground mb-2">
+                Or install from your browser menu
+              </p>
+              <p className="text-xs text-center text-muted-foreground">
+                iOS: Share → Add to Home Screen<br />
+                Android: Menu → Install App
+              </p>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </>
   );
 };

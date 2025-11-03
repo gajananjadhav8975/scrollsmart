@@ -1,16 +1,33 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Hero } from "@/components/Hero";
-import { LoadingScreen } from "@/components/LoadingScreen";
-import { TabNavigation } from "@/components/TabNavigation";
-import { ProgressTab } from "@/components/ProgressTab";
-import { RewardsPage } from "@/components/RewardsPage";
-import { MiniGames } from "@/components/MiniGames";
-import { SettingsTab } from "@/components/SettingsTab";
-import { FloatingWidget } from "@/components/FloatingWidget";
+import { Dashboard } from "@/components/Dashboard";
+import { Survey } from "@/components/Survey";
+import { Awareness } from "@/components/Awareness";
+import { Navigation } from "@/components/Navigation";
+import { AnimatedBackground } from "@/components/AnimatedBackground";
+import { ScrollTimeTracker } from "@/components/ScrollTimeTracker";
+import { InstagramVsReality } from "@/components/InstagramVsReality";
+import { DigitalHealthQuiz } from "@/components/DigitalHealthQuiz";
+import { MindfulnessTimer } from "@/components/MindfulnessTimer";
+import { ScrollControlGame } from "@/components/ScrollControlGame";
+import { LiveCounter } from "@/components/LiveCounter";
+import { DetoxCalendar } from "@/components/DetoxCalendar";
+import { NewsletterPopup } from "@/components/NewsletterPopup";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { BackToTop } from "@/components/BackToTop";
-import { Onboarding } from "@/components/Onboarding";
-import { LiveDashboard } from "@/components/LiveDashboard";
-import { InstallPrompt } from "@/components/InstallPrompt";
+import { LoadingScreen } from "@/components/LoadingScreen";
+import { BackgroundMusic } from "@/components/BackgroundMusic";
+import { Footer } from "@/components/Footer";
+import { SectionReactions } from "@/components/SectionReactions";
+import { CursorTrail } from "@/components/CursorTrail";
+import { FloatingSocialIcons } from "@/components/FloatingSocialIcons";
+import { ScrollProgressCircle } from "@/components/ScrollProgressCircle";
+import { ParallaxBackground } from "@/components/ParallaxBackground";
+import { AboutProject } from "@/components/AboutProject";
+import { AppMonitoring } from "@/components/AppMonitoring";
+import { PermissionsCenter } from "@/components/PermissionsCenter";
+
+type Section = "home" | "dashboard" | "survey" | "awareness";
 
 export interface UserData {
   screenTime: number;
@@ -20,32 +37,60 @@ export interface UserData {
 }
 
 const Index = () => {
-  const [activeTab, setActiveTab] = useState("home");
+  const [activeSection, setActiveSection] = useState<Section>("home");
   const [userData, setUserData] = useState<UserData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [showOnboarding, setShowOnboarding] = useState(false);
 
-  useEffect(() => {
-    const onboardingComplete = localStorage.getItem("onboarding_complete");
-    if (!onboardingComplete) {
-      setShowOnboarding(true);
-    }
-  }, []);
-
-  const renderTab = () => {
-    switch (activeTab) {
+  const renderSection = () => {
+    switch (activeSection) {
       case "home":
-        return <LiveDashboard />;
-      case "progress":
-        return <ProgressTab />;
-      case "rewards":
-        return <RewardsPage />;
-      case "games":
-        return <MiniGames />;
-      case "settings":
-        return <SettingsTab />;
+        return (
+          <>
+            <Hero onNavigate={setActiveSection} />
+            <SectionReactions sectionName="Hero" />
+            <ScrollTimeTracker />
+            <SectionReactions sectionName="Scroll Time Tracker" />
+            <InstagramVsReality />
+            <SectionReactions sectionName="Instagram vs Reality" />
+            <DigitalHealthQuiz />
+            <SectionReactions sectionName="Digital Health Quiz" />
+            <MindfulnessTimer />
+            <SectionReactions sectionName="Mindfulness Timer" />
+            <ScrollControlGame />
+            <SectionReactions sectionName="Scroll Control Game" />
+            <LiveCounter />
+            <SectionReactions sectionName="Live Counter" />
+            <DetoxCalendar />
+            <SectionReactions sectionName="Detox Calendar" />
+            <AboutProject />
+            <SectionReactions sectionName="About Project" />
+          </>
+        );
+      case "dashboard":
+        return (
+          <>
+            <Dashboard userData={userData} onUserDataUpdate={setUserData} />
+            <SectionReactions sectionName="Dashboard" />
+          </>
+        );
+      case "survey":
+        return (
+          <>
+            <Survey />
+            <SectionReactions sectionName="Survey" />
+          </>
+        );
+      case "awareness":
+        return (
+          <>
+            <Awareness />
+            <SectionReactions sectionName="Awareness" />
+            <ScrollTimeTracker />
+            <MindfulnessTimer />
+          </>
+        );
       default:
-        return <LiveDashboard />;
+        return <Hero onNavigate={setActiveSection} />;
     }
   };
 
@@ -53,25 +98,25 @@ const Index = () => {
     return <LoadingScreen onLoadingComplete={() => setIsLoading(false)} />;
   }
 
-  if (showOnboarding) {
-    return <Onboarding onComplete={() => setShowOnboarding(false)} />;
-  }
-
   return (
-    <>
-      <a href="#main-content" className="skip-to-content">
-        Skip to main content
-      </a>
-      <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-cyan-50 dark:from-purple-950 dark:via-pink-950 dark:to-cyan-950 relative overflow-x-hidden">
-        <InstallPrompt />
-        <FloatingWidget />
-        <main id="main-content" className="pt-4 pb-20 relative z-10 max-w-md mx-auto" tabIndex={-1}>
-          {renderTab()}
-        </main>
-        <BackToTop />
-        <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
-      </div>
-    </>
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-cyan-50 dark:from-purple-950 dark:via-pink-950 dark:to-cyan-950 relative overflow-x-hidden">
+      <CursorTrail />
+      <ScrollProgress />
+      <ParallaxBackground />
+      <FloatingSocialIcons />
+      <AnimatedBackground />
+      <Navigation activeSection={activeSection} onNavigate={setActiveSection} />
+      <NewsletterPopup />
+      <BackgroundMusic />
+      <ScrollProgressCircle />
+      <BackToTop />
+      <AppMonitoring />
+      <PermissionsCenter />
+      <main className="pt-16 relative z-10">
+        {renderSection()}
+      </main>
+      <Footer />
+    </div>
   );
 };
 
